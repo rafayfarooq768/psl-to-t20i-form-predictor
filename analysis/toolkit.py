@@ -112,13 +112,25 @@ def save(fig, name, source_note=None, note_y=-0.03):
     return path
 
 
-def label_points(ax, df, x, y, text, min_gap=5.0, **kw):
-    """Direct-label points, skipping any that would sit on top of an already-labelled one."""
-    placed = []
-    for _, r in df.iterrows():
-        px, py = r[x], r[y]
-        if any(abs(px - qx) < min_gap and abs(py - qy) < min_gap / 1.5 for qx, qy in placed):
-            continue
-        placed.append((px, py))
-        ax.annotate(r[text], (px, py), xytext=(5, 4), textcoords="offset points",
-                    fontsize=8, color=INK, **kw)
+def label_points(ax, df, x, y, text, fontsize=8, **_ignored):
+    """Direct-label points without overlaps: try a few positions around each point (in screen
+    space) and skip a label only if none of them is free. Rows earlier in df get priority."""
+    fig = ax.figure
+    fig.canvas.draw()                      # fix axis limits so data->pixel transforms are final
+    to_px = ax.transData.transform
+    char_w, line_h = fontsize * 0.58 * fig.dpi / 72, fontsize * 1.25 * fig.dpi / 72
+    offsets = [(5, 4, "left"), (5, -12, "left"), (-5, 4, "right"), (-5, -12, "right"), (5, 14, "left")]
+    pts = [tuple(to_px((r[x], r[y]))) for _, r in df.iterrows()]
+    boxes = []
+    for (_, r), (px, py) in zip(df.iterrows(), pts):
+        w = char_w * len(str(r[text]))
+        for dx, dy, ha in offsets:
+            ox, oy = dx * fig.dpi / 72, dy * fig.dpi / 72
+            x0 = px + ox if ha == "left" else px + ox - w
+            box = (x0, py + oy, x0 + w, py + oy + line_h)
+            clash = any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in boxes)
+            if not clash:
+                boxes.append(box)
+                ax.annotate(r[text], (r[x], r[y]), xytext=(dx, dy), textcoords="offset points",
+                            fontsize=fontsize, color=INK, ha=ha)
+                break

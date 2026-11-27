@@ -31,5 +31,7 @@ seeds:
       +column_types: {raw_venue: varchar, venue: varchar, city: varchar, country: varchar}
     full_members:
       +column_types: {team: varchar}
+    player_nationality:
+      +column_types: {player_id: varchar, player_name: varchar, nationality: varchar, checked: varchar, note: varchar}
     known_source_issues:
       +column_types: {test_name: varchar, match_id: varchar, innings: integer, note: varchar}

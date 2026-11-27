@@ -1,5 +1,6 @@
 -- One row per player (Cricsheet registry ID). Name = name used in their most recent match.
--- Nationality = the T20I team they played most for (null for uncapped players).
+-- t20i_team = the T20I team they played most for (null for uncapped players).
+-- nationality = seeds/player_nationality.csv for uncapped players (hand-labelled), else t20i_team.
 with apps as (
     select
         mp.player_id,
@@ -14,8 +15,9 @@ with apps as (
     where mp.player_id is not null
       and not m.is_awarded
       and m.n_innings > 0
-)
+),
 
+players as (
 select
     a.player_id,
     arg_max(a.player_name, a.match_dt)                                         as player_name,
@@ -31,3 +33,12 @@ select
 from apps a
 left join {{ source('raw', 'people') }} p on p.identifier = a.player_id
 group by a.player_id
+)
+
+select
+    pl.*,
+    coalesce(pl.t20i_team, n.nationality)                                      as nationality,
+    case when pl.t20i_team is not null then 't20i_team'
+         when n.nationality is not null then 'seed' end                        as nationality_source
+from players pl
+left join {{ ref('player_nationality') }} n using (player_id)
