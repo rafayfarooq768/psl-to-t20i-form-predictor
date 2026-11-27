@@ -4,7 +4,7 @@
 
 ## Headline
 
-**A PSL strike rate converts to about 96% of itself in T20Is** (95% interval 94% to 99%,
+**A PSL strike rate converts to about 97% of itself in T20Is** (95% interval 95% to 99%,
 68 batters). A batter striking at 150 in the PSL would typically strike at about **145** for
 their country. The biggest drop is in the **death overs** (95%); the smallest is in the
 **middle overs** (99%).
@@ -14,7 +14,7 @@ a bowler going at 8.00 an over in the PSL would typically go at about **7.55** i
 
 ## What it means
 - **T20Is are a lower-scoring game than the PSL**, and both sides of the ball show it: batters
-  score about 4% slower and bowlers concede about 6% less. So "PSL runs" are a
+  score about 3% slower and bowlers concede about 6% less. So "PSL runs" are a
   slightly cheaper currency than "T20I runs".
 - **The drop is small, and it is the same size as the gap between the leagues.** Against full
   members, all T20I batting is 96% of PSL batting, and our qualified batters keep
@@ -22,7 +22,7 @@ a bowler going at 8.00 an over in the PSL would typically go at about **7.55** i
   difference between the two competitions would predict.
 - **Against all teams, the league-wide figure is much lower (87%)** because associate-nation
   matches are lower scoring. Qualified players mostly play for strong sides, so their own rate
-  (96%) stays close to the full-members figure.
+  (97%) stays close to the full-members figure.
 - This is about **levels** (how much numbers shrink), not about whether the **best** PSL players stay
   the best. That is Insight 2.
 
@@ -32,12 +32,12 @@ a bowler going at 8.00 an over in the PSL would typically go at about **7.55** i
 
 | Variant | Players | Exchange rate | 95% interval | Whole league |
 |---|---|---|---|---|
-| All T20Is | 68 | **96%** | 94% to 99% | 87% |
+| All T20Is | 68 | **97%** | 95% to 99% | 87% |
 | Same calendar years only | 45 | **96%** | 93% to 99% | - |
 | T20Is vs full members only | 68 | **96%** | 94% to 98% | 96% |
 | Powerplay overs | 43 | **96%** | 93% to 99% | 88% |
 | Middle overs | 63 | **99%** | 96% to 102% | 88% |
-| Death overs | 26 | **95%** | 91% to 99% | 86% |
+| Death overs | 26 | **95%** | 90% to 99% | 86% |
 
 ![PSL vs T20I strike rate](01_strike_rate_scatter.png)
 
@@ -59,8 +59,8 @@ a bowler going at 8.00 an over in the PSL would typically go at about **7.55** i
 | Minimum balls | Batters | Batting rate | Bowlers | Bowling rate |
 |---|---|---|---|---|
 | >= 100 balls each | 110 | 97% (95% to 99%) | 90 | 95% (93% to 97%) |
-| >= 200 balls each | 68 | 96% (94% to 99%) | 54 | 94% (92% to 96%) |
-| >= 300 balls each | 55 | 97% (94% to 99%) | 39 | 95% (93% to 97%) |
+| >= 200 balls each | 68 | 97% (95% to 99%) | 54 | 94% (92% to 96%) |
+| >= 300 balls each | 55 | 97% (95% to 99%) | 39 | 95% (93% to 97%) |
 
 ## How to read this
 - **Exchange rate** = how a player's T20I number compares with their own PSL number, averaged across

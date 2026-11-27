@@ -1,0 +1,2 @@
+player_id,team,new_player_id,new_player_name,new_cricinfo_id,note
+0a4736eb,Bahrain,0a4736eb-bhr,Asif Ali (Bahrain),1457570,"Cricsheet registry merges two players: Asif Ali of Pakistan (Cricinfo 494230) and Asif Ali of Bahrain (Cricinfo 1457570). Bahrain appearances get their own ID."

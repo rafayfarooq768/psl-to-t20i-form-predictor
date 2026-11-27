@@ -10,8 +10,8 @@
 
 **Bowlers' caps follow their PSL impact; batters' caps don't follow PSL scoring tempo at all.**
 Across 65 Pakistani bowlers, the link between luck-adjusted PSL impact (runs saved) and T20I caps
-since 2016 is **0.32** (95% interval 0.10 to 0.52). Across 41 Pakistani top-7 batters, the link
-between luck-adjusted PSL **scoring tempo** and caps is **-0.01** (-0.32 to 0.30): no link.
+since 2016 is **0.32** (95% interval 0.10 to 0.52). Across 42 Pakistani top-7 batters, the link
+between luck-adjusted PSL **scoring tempo** and caps is **0.02** (-0.29 to 0.32): no link.
 (1 = caps follow PSL impact exactly; 0 = no link.)
 
 That doesn't mean batters are picked at random. The batting measure here is **tempo** (runs per
@@ -30,28 +30,28 @@ the PSL began.
 
 | PSL rank | Player | PSL balls | Raw RAA/100 | Luck-adjusted | PSL avg / SR | Usual position | Caps since 2016 | Last PSL |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Kamran Akmal | 1,420 | +15.1 | **+12.4** | 27.4 / 137 | 2 | 4 | 2022 |
-| 7 | Muhammad Naeem | 266 | +16.8 | **+7.9** | 22.7 / 162 | 2 | 0 | 2026 |
-| 11 | Yasir Khan | 494 | +6.7 | **+4.2** | 25.1 / 142 | 1 | 0 | 2026 |
-| 14 | Ahsan Ali | 338 | +5.0 | **+2.6** | 24.9 / 133 | 2 | 2 | 2026 |
+| 5 | Kamran Akmal | 1,420 | +15.1 | **+12.4** | 27.4 / 137 | 2 | 4 | 2022 |
+| 8 | Muhammad Naeem | 266 | +16.8 | **+7.9** | 22.7 / 162 | 2 | 0 | 2026 |
+| 12 | Yasir Khan | 494 | +6.7 | **+4.2** | 25.1 / 142 | 1 | 0 | 2026 |
+| 15 | Ahsan Ali | 338 | +5.0 | **+2.6** | 24.9 / 133 | 2 | 2 | 2026 |
 
 ### 20+ caps with below-average PSL impact
 
-| Player | Caps since 2016 | PSL balls | Raw RAA/100 | Luck-adjusted | PSL avg / SR | PSL rank (of 41) |
+| Player | Caps since 2016 | PSL balls | Raw RAA/100 | Luck-adjusted | PSL avg / SR | PSL rank (of 42) |
 |---|---|---|---|---|---|---|
-| Babar Azam | 142 | 3,377 | -2.0 | **-1.8** | 47.1 / 130 | 22 |
-| Mohammad Rizwan | 95 | 2,323 | -6.3 | **-5.6** | 39.6 / 128 | 30 |
-| Mohammad Nawaz | 91 | 836 | -22.9 | **-16.9** | 17.7 / 115 | 41 |
-| Faheem Ashraf | 80 | 721 | -3.2 | **-2.3** | 21.2 / 144 | 23 |
-| Iftikhar Ahmed | 64 | 895 | -8.8 | **-6.6** | 24.4 / 134 | 35 |
-| Imad Wasim | 63 | 977 | -7.8 | **-6.0** | 25.2 / 137 | 32 |
-| Shoaib Malik | 52 | 1,832 | -4.2 | **-3.6** | 33.5 / 128 | 25 |
-| Sarfraz Ahmed | 48 | 1,243 | -9.7 | **-7.8** | 29.3 / 123 | 38 |
-| Agha Salman | 48 | 682 | -8.1 | **-5.6** | 20.5 / 123 | 31 |
-| Mohammad Hafeez | 47 | 1,356 | -4.6 | **-3.8** | 27.0 / 123 | 26 |
-| Khushdil Shah | 36 | 733 | -4.7 | **-3.3** | 25.1 / 144 | 24 |
-| Haider Ali | 34 | 696 | -1.4 | **-1.0** | 21.1 / 136 | 21 |
-| Hussain Talat | 23 | 945 | -9.5 | **-7.2** | 24.9 / 124 | 36 |
+| Babar Azam | 142 | 3,377 | -2.0 | **-1.8** | 47.1 / 130 | 23 |
+| Mohammad Rizwan | 95 | 2,323 | -6.3 | **-5.6** | 39.6 / 128 | 31 |
+| Mohammad Nawaz | 91 | 836 | -22.9 | **-16.9** | 17.7 / 115 | 42 |
+| Faheem Ashraf | 80 | 721 | -3.2 | **-2.3** | 21.2 / 144 | 24 |
+| Iftikhar Ahmed | 64 | 895 | -8.8 | **-6.6** | 24.4 / 134 | 36 |
+| Imad Wasim | 63 | 977 | -7.8 | **-6.0** | 25.2 / 137 | 33 |
+| Shoaib Malik | 52 | 1,832 | -4.2 | **-3.6** | 33.5 / 128 | 26 |
+| Sarfraz Ahmed | 48 | 1,243 | -9.7 | **-7.8** | 29.3 / 123 | 39 |
+| Agha Salman | 48 | 682 | -8.1 | **-5.6** | 20.5 / 123 | 32 |
+| Mohammad Hafeez | 47 | 1,356 | -4.6 | **-3.8** | 27.0 / 123 | 27 |
+| Khushdil Shah | 36 | 733 | -4.7 | **-3.3** | 25.1 / 144 | 25 |
+| Haider Ali | 34 | 696 | -1.4 | **-1.0** | 21.1 / 136 | 22 |
+| Hussain Talat | 23 | 945 | -9.5 | **-7.2** | 24.9 / 124 | 37 |
 
 ### The PSL's top 10 Pakistani batters, for reference
 
@@ -59,14 +59,14 @@ the PSL began.
 |---|---|---|---|---|---|---|
 | 1 | Mohammad Haris | 666 | +29.0 | **+20.0** | 25.8 / 167 | 29 |
 | 2 | Usman Khan | 852 | +22.2 | **+16.4** | 40.9 / 158 | 39 |
-| 3 | Umar Akmal | 713 | +18.4 | **+12.9** | 30.3 / 144 | 13 |
-| 4 | Kamran Akmal | 1,420 | +15.1 | **+12.4** | 27.4 / 137 | 4 |
-| 5 | Sharjeel Khan | 836 | +14.8 | **+10.9** | 25.1 / 141 | 18 |
-| 6 | Fakhar Zaman | 2,351 | +12.1 | **+10.7** | 32.7 / 143 | 117 |
-| 7 | Muhammad Naeem | 266 | +16.8 | **+7.9** | 22.7 / 162 | 0 |
-| 8 | Shahid Afridi | 302 | +13.2 | **+6.6** | 15.1 / 150 | 8 |
-| 9 | Sahibzada Farhan | 904 | +7.2 | **+5.4** | 33.0 / 142 | 47 |
-| 10 | Shadab Khan | 1,123 | +5.8 | **+4.5** | 21.7 / 141 | 120 |
+| 3 | Asif Ali | 824 | +18.7 | **+13.7** | 20.5 / 156 | 55 |
+| 4 | Umar Akmal | 713 | +18.4 | **+12.9** | 30.3 / 144 | 13 |
+| 5 | Kamran Akmal | 1,420 | +15.1 | **+12.4** | 27.4 / 137 | 4 |
+| 6 | Sharjeel Khan | 836 | +14.8 | **+10.9** | 25.1 / 141 | 18 |
+| 7 | Fakhar Zaman | 2,351 | +12.1 | **+10.7** | 32.7 / 143 | 117 |
+| 8 | Muhammad Naeem | 266 | +16.8 | **+7.9** | 22.7 / 162 | 0 |
+| 9 | Shahid Afridi | 302 | +13.2 | **+6.6** | 15.1 / 150 | 8 |
+| 10 | Sahibzada Farhan | 904 | +7.2 | **+5.4** | 33.0 / 142 | 47 |
 
 ## Bowlers
 

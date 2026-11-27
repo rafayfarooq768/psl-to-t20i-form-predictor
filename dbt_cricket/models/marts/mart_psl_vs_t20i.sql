@@ -35,7 +35,7 @@ with
 
 joined as (
     select
-        p.player_id, p.player_name, p.t20i_team, p.psl_matches, p.t20i_matches,
+        p.player_id, p.player_name, p.t20i_team, p.is_pakistani, p.psl_matches, p.t20i_matches,
         p.psl_first_match, p.t20i_first_match,
         psl.* exclude (player_id),
         t20i.* exclude (player_id),
@@ -52,5 +52,5 @@ select
         and coalesce(t20i_balls_faced, 0) >= {{ min_balls }}         as qualified_batter,
     coalesce(psl_balls_bowled, 0) >= {{ min_balls }}
         and coalesce(t20i_balls_bowled, 0) >= {{ min_balls }}        as qualified_bowler,
-    t20i_team = 'Pakistan'                                           as is_pakistan
+    is_pakistani                                                     as is_pakistan
 from joined

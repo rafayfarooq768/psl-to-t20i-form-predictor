@@ -1,14 +1,14 @@
 -- One row per fielder credited on a wicket (F1, F3-F5), plus the bowler for caught and bowled (F2).
 select
-    match_id, innings, delivery_seq, wicket_no_on_ball, kind,
-    fielder_id, fielder_name, is_substitute
-from {{ source('raw', 'fielders') }}
+    f.match_id, f.innings, f.delivery_seq, f.wicket_no_on_ball, f.kind,
+    {{ remap_player('f', 'fielder_id') }} as fielder_id, f.fielder_name, f.is_substitute     -- E53
+from {{ source('raw', 'fielders') }} f
 
 union all
 
 select
     w.match_id, w.innings, w.delivery_seq, w.wicket_no_on_ball, w.kind,
-    w.bowler_id as fielder_id, null as fielder_name, false as is_substitute
+    {{ remap_player('w', 'bowler_id') }} as fielder_id, null as fielder_name, false as is_substitute
 from {{ source('raw', 'wickets') }} w
 where w.kind = 'caught and bowled'
   and not exists (                       -- never double-count if a source file lists the bowler

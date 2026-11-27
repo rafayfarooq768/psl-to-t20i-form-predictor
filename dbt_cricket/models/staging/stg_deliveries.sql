@@ -1,7 +1,11 @@
 -- One row per delivery, with the ball-level scoring rules from PLAN.md section 6.
 select
-    d.*,
-    d.over + 1                                                  as over_number,       -- B5
+    d.* replace (                                                                     -- E53
+        {{ remap_player('d', 'batter_id') }}      as batter_id,
+        {{ remap_player('d', 'non_striker_id') }} as non_striker_id,
+        {{ remap_player('d', 'bowler_id') }}      as bowler_id
+    ),
+    d.over + 1                                                 as over_number,       -- B5
     (d.wides = 0 and d.noballs = 0)                             as is_legal_ball,     -- B1
     (d.wides = 0)                                               as is_ball_faced,     -- B2
     d.runs_batter + d.wides + d.noballs                         as runs_conceded,     -- R4-R6

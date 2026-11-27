@@ -3,8 +3,9 @@
 Do Pakistan's selectors pick the players the PSL data recommends?
 
 Method
-- Pool: Pakistani PSL players (dim_player.nationality = 'Pakistan': capped players by their T20I
-  team, uncapped players from seeds/player_nationality.csv) with >= MIN_BALLS PSL balls.
+- Pool: Pakistani PSL players (dim_player.is_pakistani: anyone who has played a T20I for Pakistan,
+  even if he later switched country, plus uncapped players labelled Pakistani in
+  seeds/player_nationality.csv) with >= MIN_BALLS PSL balls.
 - PSL impact: era- and phase-adjusted (RAA/100 for batters, runs saved per 24 balls for bowlers).
 - Luck-adjusted ("shrunk") impact, using Insight 3: impact x n / (n + k). k = balls at which a stat
   is half skill, half luck (k = 300 for batting tempo, 160 for economy). A great 150-ball season is
@@ -68,7 +69,7 @@ join marts.mart_player_impact i
 left join caps c on c.player_id = p.player_id
 left join pos on pos.player_id = p.player_id
 left join seasons s on s.player_id = p.player_id
-where p.nationality = 'Pakistan'
+where p.is_pakistani
 """)
 unlabelled = query("""
     select count(*) as n from marts.dim_player p

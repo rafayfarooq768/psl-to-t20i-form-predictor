@@ -384,6 +384,7 @@ Every edge case gets: **how it appears in the data → how we handle it → how 
 | E49 | Malformed JSON file | Parse error | Log file + error, skip, continue | issues count |
 | E50 | Byes off a no-ball scored as no-balls (old convention) | `noballs` = 2 or 5 (22 balls, e.g. `psl_1075999`) | Still one illegal ball; all charged to bowler as recorded | accepted values on `noballs` |
 | E52 | Played match missing from Cricsheet | KK v PZ, 11 Feb 2016 (Cricinfo 959193): gap in IDs, both teams one league match short | Documented; tiny effect (Imad Wasim: 2 balls, 2 overs) | golden record |
+| E53 | Two players merged under one registry ID | One ID plays for two countries with signs of two people (e.g. `0a4736eb`: Asif Ali of Pakistan *and* Asif Ali of Bahrain) | `seeds/player_id_splits.csv` + `stg_player_id_map` give the second player his own ID in every staging model; `scripts/check_player_ids.py` sweeps for more | `assert_player_id_splits_applied` |
 | E51 | Source error not flagged by Cricsheet | e.g. 7-ball over not in `miscounted_overs`, bowler with 5 overs | Listed in `seeds/known_source_issues.csv`; tests skip listed rows | custom tests |
 
 ---
@@ -1633,8 +1634,8 @@ services:
 - [x] Golden-record reconciliation (10 players)
 
 ### Week 5 — Insights
-- [ ] Toolkit (bootstrap, split-half)
-- [ ] Lead insights 1, 2, 3, 10
+- [x] Toolkit (bootstrap, split-half)
+- [x] Lead insights 1, 3, 10 (+ 2)
 - [ ] 3+ supporting insights
 - [ ] Insight cards + sensitivity checks
 

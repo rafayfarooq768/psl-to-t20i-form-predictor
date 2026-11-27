@@ -33,5 +33,8 @@ seeds:
       +column_types: {team: varchar}
     player_nationality:
       +column_types: {player_id: varchar, player_name: varchar, nationality: varchar, checked: varchar, note: varchar}
+    player_id_splits:
+      +column_types: {player_id: varchar, team: varchar, new_player_id: varchar, new_player_name: varchar,
+                      new_cricinfo_id: varchar, note: varchar}
     known_source_issues:
       +column_types: {test_name: varchar, match_id: varchar, innings: integer, note: varchar}

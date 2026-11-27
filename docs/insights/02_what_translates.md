@@ -5,8 +5,8 @@
 ## Headline
 
 **Batting carries over well across the board.** Every batting stat has a rank correlation of
-about 0.46-0.62 between PSL and T20I careers. The best is **dot-ball % (faced)**
-(0.62): batters who rotate the strike and rarely get stuck in the PSL do the same for their
+about 0.43-0.61 between PSL and T20I careers. The best is **dot-ball % (faced)**
+(0.61): batters who rotate the strike and rarely get stuck in the PSL do the same for their
 country.
 
 **Bowling splits in two.** What a bowler **controls** carries over: **extras per 100 balls**
@@ -24,28 +24,28 @@ bowling average.
 
 | Stat | Rank correlation (all T20Is) | 95% interval | Verdict | vs full members only | Pearson |
 |---|---|---|---|---|---|
-| Dot-ball % (faced) | **0.62** | 0.43 to 0.76 | strong | 0.59 | 0.61 |
-| Strike rate | **0.52** | 0.32 to 0.68 | strong | 0.49 | 0.49 |
-| Batting average | **0.50** | 0.28 to 0.68 | strong | 0.52 | 0.49 |
-| Balls per boundary | **0.49** | 0.28 to 0.67 | moderate | 0.47 | 0.53 |
-| Boundary % | **0.49** | 0.28 to 0.67 | moderate | 0.47 | 0.50 |
-| Runs above average /100 balls (era-adjusted) | **0.46** | 0.24 to 0.62 | moderate | 0.44 | 0.44 |
+| Dot-ball % (faced) | **0.61** | 0.43 to 0.76 | strong | 0.59 | 0.61 |
+| Batting average | **0.52** | 0.30 to 0.69 | strong | 0.52 | 0.50 |
+| Strike rate | **0.51** | 0.31 to 0.67 | strong | 0.49 | 0.48 |
+| Balls per boundary | **0.48** | 0.27 to 0.65 | moderate | 0.47 | 0.51 |
+| Boundary % | **0.48** | 0.27 to 0.65 | moderate | 0.47 | 0.49 |
+| Runs above average /100 balls (era-adjusted) | **0.43** | 0.22 to 0.60 | moderate | 0.44 | 0.41 |
 
 ## Bowling
 
 | Stat | Rank correlation (all T20Is) | 95% interval | Verdict | vs full members only | Pearson |
 |---|---|---|---|---|---|
-| Extras per 100 balls | **0.73** | 0.59 to 0.83 | strong | 0.73 | 0.73 |
-| Economy | **0.57** | 0.32 to 0.75 | strong | 0.58 | 0.51 |
-| Dot-ball % (bowled) | **0.51** | 0.25 to 0.71 | strong | 0.56 | 0.55 |
-| Runs saved /24 balls (era-adjusted) | **0.44** | 0.15 to 0.68 | moderate | 0.43 | 0.37 |
-| Bowling strike rate (balls per wicket) | **0.36** | 0.10 to 0.58 | moderate | 0.35 | 0.21 |
-| Bowling average | **0.22** | -0.08 to 0.48 | noise | 0.24 | 0.12 |
+| Extras per 100 balls | **0.73** | 0.59 to 0.82 | strong | 0.73 | 0.73 |
+| Economy | **0.57** | 0.33 to 0.75 | strong | 0.58 | 0.51 |
+| Dot-ball % (bowled) | **0.51** | 0.24 to 0.72 | strong | 0.56 | 0.55 |
+| Runs saved /24 balls (era-adjusted) | **0.44** | 0.14 to 0.67 | moderate | 0.43 | 0.37 |
+| Bowling strike rate (balls per wicket) | **0.36** | 0.09 to 0.57 | moderate | 0.35 | 0.21 |
+| Bowling average | **0.22** | -0.07 to 0.47 | noise | 0.24 | 0.12 |
 
 ## Does the PSL predict better against strong teams only?
 
 Average change in correlation when T20Is against associate nations are removed:
-batting -0.02, bowling +0.01. **It makes almost no
+batting -0.01, bowling +0.01. **It makes almost no
 difference**: PSL form predicts performance against the top teams about as well as it predicts the
 whole T20I record. (Insight 6 looks at weak-opposition inflation player by player.)
 
@@ -74,12 +74,12 @@ doesn't mean much** (Insight 3).
 
 | Stat | 100+ balls | 200+ balls | 300+ balls |
 |---|---|---|---|
-| Dot-ball % (faced) | 0.51 (n=110) | 0.62 (n=68) | 0.65 (n=55) |
-| Strike rate | 0.44 (n=110) | 0.52 (n=68) | 0.56 (n=55) |
-| Batting average | 0.51 (n=110) | 0.50 (n=68) | 0.59 (n=55) |
-| Balls per boundary | 0.52 (n=110) | 0.49 (n=68) | 0.51 (n=55) |
-| Boundary % | 0.52 (n=110) | 0.49 (n=68) | 0.51 (n=55) |
-| Runs above average /100 balls (era-adjusted) | 0.46 (n=110) | 0.46 (n=68) | 0.52 (n=55) |
+| Dot-ball % (faced) | 0.51 (n=110) | 0.61 (n=68) | 0.65 (n=55) |
+| Batting average | 0.52 (n=110) | 0.52 (n=68) | 0.60 (n=55) |
+| Strike rate | 0.44 (n=110) | 0.51 (n=68) | 0.55 (n=55) |
+| Balls per boundary | 0.51 (n=110) | 0.48 (n=68) | 0.49 (n=55) |
+| Boundary % | 0.51 (n=110) | 0.48 (n=68) | 0.49 (n=55) |
+| Runs above average /100 balls (era-adjusted) | 0.44 (n=110) | 0.43 (n=68) | 0.47 (n=55) |
 | Extras per 100 balls | 0.66 (n=90) | 0.73 (n=54) | 0.76 (n=39) |
 | Economy | 0.60 (n=90) | 0.57 (n=54) | 0.75 (n=39) |
 | Dot-ball % (bowled) | 0.56 (n=90) | 0.51 (n=54) | 0.56 (n=39) |
