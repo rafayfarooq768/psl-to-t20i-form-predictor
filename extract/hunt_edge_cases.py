@@ -7,6 +7,7 @@ Writes docs/edge_case_examples.md.
 Run from the repo root:  python extract/hunt_edge_cases.py
 """
 import collections
+import sys
 import json
 import pathlib
 
@@ -132,6 +133,7 @@ def scan(path: pathlib.Path, hits: dict, types: collections.Counter, comp: str) 
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
     hits = collections.defaultdict(set)
     types = collections.Counter()
     counts = {}

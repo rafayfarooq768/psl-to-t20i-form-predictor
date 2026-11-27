@@ -595,12 +595,21 @@ if __name__ == "__main__":
     main()
 ```
 
-> A full reload of ~4,000 files takes seconds. Once the project works end to end, upgrade to **incremental loads** using the `changed` list from `download.py` (delete + reinsert rows for those match IDs).
+> The code above is the outline. The real files (`load/parse.py`, `load/load_duckdb.py`) also keep player **names** next to IDs, record `match_type_number`, `event_group`, `supersubs`, `win_by_innings`, `target_overs`, `list_order` and replacement player IDs, and create every table with **explicit column types**, so empty or all-null columns still get the right schema.
 
-### Validation
-- [ ] Match counts per competition are as expected
-- [ ] `raw.parse_issues` is empty (or every row is understood and documented)
+> A full reload of ~4,000 files takes about 1.5 minutes (mostly JSON parsing). Once the project works end to end, upgrade to **incremental loads** using the change list from `download.py` (delete + reinsert rows for those match IDs).
+
+### Validation (`load/validate.py`)
+Runs consistency checks and prints scorecards with Cricinfo links. Cricsheet file names are Cricinfo match IDs. Pass match IDs to check other matches: `python load/validate.py psl_1527595 t20i_1550710`.
+
+- [x] Match counts per competition are as expected (357 PSL, 2016-02 → 2026-05; 3,657 T20I, 2005-02 → 2026-11)
+- [x] `raw.parse_issues` is empty
+- [x] R1/R2 hold on every delivery; every batter, bowler and dismissed player has a registry ID; no duplicate delivery keys; all matches are male/T20 with the expected `team_type`
 - [ ] 3 matches checked by hand against ESPNcricinfo scorecards (team totals, top scorer, best bowler)
+
+**Known source quirks found:**
+- `t20i_1495657` (Romania v Luxembourg): the file says won by 46 runs, but the innings are 178 v 133 (target 179). This is a source typo, which is why `assert_margin_consistency` is a warning, not an error.
+- 5 teams list 10 players and 19 list 12 (substitutes listed). Don't assume exactly 11 per side.
 
 ---
 
@@ -1564,9 +1573,9 @@ services:
 - [ ] `match_type` values verified; M10 / `assert_match_types` updated
 
 ### Week 2 — Parse & Load
-- [ ] Parser outputs all 9 tables
-- [ ] Super overs flagged, all wickets kept, replacements and fielders captured
-- [ ] `parse_issues` reviewed
+- [x] Parser outputs all 9 tables
+- [x] Super overs flagged, all wickets kept, replacements and fielders captured
+- [x] `parse_issues` reviewed (0 rows)
 - [ ] 3 scorecards checked by hand
 
 ### Week 3 — dbt Core
