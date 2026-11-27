@@ -362,7 +362,7 @@ Every edge case gets: **how it appears in the data → how we handle it → how 
 | E27 | Multiple super overs | Several super-over innings | All excluded; `eliminator` decides | M2 |
 | E28 | Bowl-out | `outcome.bowl_out` | Result only | M9 |
 | E29 | No result after play | `result = no result` with deliveries | Stats count, no win/loss | M3 |
-| E30 | Abandoned without a ball | No innings | Not a match played | M4 |
+| E30 | Abandoned without a ball | **No file at all** in Cricsheet (e.g. KK v MS, 2 Mar 2018); Cricinfo still counts it in Mat once the toss is made | Not a match played; explains Mat = Cricinfo − 1 | golden record |
 | E31 | Awarded match | `method = Awarded` | Excluded | M5 |
 | E32 | D/L or VJD | `outcome.method` | `is_reduced`; excluded from phase analysis | M6 |
 | E33 | Reduced before start (e.g. 10 overs a side) | `target.overs < overs`, short `powerplays` | `is_reduced` | M7 |
@@ -383,6 +383,7 @@ Every edge case gets: **how it appears in the data → how we handle it → how 
 | E48 | Wrong file mixed in | Female or ODI match | Assert `gender`, `match_type`, `team_type` | M10 |
 | E49 | Malformed JSON file | Parse error | Log file + error, skip, continue | issues count |
 | E50 | Byes off a no-ball scored as no-balls (old convention) | `noballs` = 2 or 5 (22 balls, e.g. `psl_1075999`) | Still one illegal ball; all charged to bowler as recorded | accepted values on `noballs` |
+| E52 | Played match missing from Cricsheet | KK v PZ, 11 Feb 2016 (Cricinfo 959193): gap in IDs, both teams one league match short | Documented; tiny effect (Imad Wasim: 2 balls, 2 overs) | golden record |
 | E51 | Source error not flagged by Cricsheet | e.g. 7-ball over not in `miscounted_overs`, bowler with 5 overs | Listed in `seeds/known_source_issues.csv`; tests skip listed rows | custom tests |
 
 ---
@@ -1224,7 +1225,7 @@ Put this table in the README. It shows reviewers you checked your numbers agains
 - [x] All schema tests pass
 - [x] All custom tests pass (warn-level failures investigated and documented)
 - [x] Free-hit chain logic tested (implemented in Week 3; W9 test only from 2015-10-01)
-- [ ] Golden-record table completed for 10 players (ours generated; Cricinfo column to fill)
+- [x] Golden-record table completed for 10 players: every difference explained (Afghanistan, abandoned-without-a-ball, one missing 2016 PSL match, Cricinfo truncation)
 - [x] `docs/edge_case_examples.md` lists a real match ID for every edge case found
 
 ---
@@ -1629,7 +1630,7 @@ services:
 - [x] Schema tests
 - [x] 13 custom tests (17 built, plus a unit test)
 - [x] Free-hit chain logic (built in Week 3)
-- [ ] Golden-record reconciliation (10 players)
+- [x] Golden-record reconciliation (10 players)
 
 ### Week 5 — Insights
 - [ ] Toolkit (bootstrap, split-half)

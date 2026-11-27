@@ -3,7 +3,8 @@
 Writes docs/golden_record.md with the "Ours" column filled in and the Cricinfo/Diff/Explained-by
 columns left blank to be completed by hand from each player's Cricinfo profile.
 
-Usage: python scripts/golden_record.py
+Usage: python scripts/golden_record.py            (won't overwrite a filled-in file)
+       python scripts/golden_record.py --force    (start again from a blank Cricinfo column)
 """
 import sys
 from pathlib import Path
@@ -93,8 +94,13 @@ def main():
                 lines.append(f"| {name} | {rec['competition'].upper()} | {label} | {fmt(rec[col])} |  |  |  |")
                 name = ""  # only show the name once per block
 
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    # The Cricinfo column is filled in by hand: never overwrite a completed file by accident.
+    target = OUT
+    if OUT.exists() and "Statsguru" in OUT.read_text(encoding="utf-8") and "--force" not in sys.argv:
+        target = OUT.with_name("golden_record_ours.md")
+        print(f"{OUT.relative_to(ROOT)} already has Cricinfo figures; writing a fresh copy instead.")
+    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote {target.relative_to(ROOT)}")
     print("\n".join(lines[14:]))
 
 
