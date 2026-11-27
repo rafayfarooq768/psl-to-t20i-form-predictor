@@ -1,0 +1,9 @@
+data/
+*.duckdb
+*.duckdb.wal
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+dbt_cricket/target/
+dbt_cricket/logs/
+dbt_cricket/dbt_packages/
