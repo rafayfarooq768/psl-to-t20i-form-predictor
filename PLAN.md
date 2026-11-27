@@ -605,7 +605,7 @@ Runs consistency checks and prints scorecards with Cricinfo links. Cricsheet fil
 - [x] Match counts per competition are as expected (357 PSL, 2016-02 → 2026-05; 3,657 T20I, 2005-02 → 2026-11)
 - [x] `raw.parse_issues` is empty
 - [x] R1/R2 hold on every delivery; every batter, bowler and dismissed player has a registry ID; no duplicate delivery keys; all matches are male/T20 with the expected `team_type`
-- [ ] 3 matches checked by hand against ESPNcricinfo scorecards (team totals, top scorer, best bowler)
+- [x] 3 matches checked by hand against ESPNcricinfo scorecards (team totals, top scorer, best bowler): PSL 2026 final (`psl_1527595`), PAK v SL Oct 2026 (`t20i_1550710`), D/L match LQ v KK 2025 (`psl_1475261`). All match.
 
 **Known source quirks found:**
 - `t20i_1495657` (Romania v Luxembourg): the file says won by 46 runs, but the innings are 178 v 133 (target 179). This is a source typo, which is why `assert_margin_consistency` is a warning, not an error.
@@ -1576,7 +1576,7 @@ services:
 - [x] Parser outputs all 9 tables
 - [x] Super overs flagged, all wickets kept, replacements and fielders captured
 - [x] `parse_issues` reviewed (0 rows)
-- [ ] 3 scorecards checked by hand
+- [x] 3 scorecards checked by hand
 
 ### Week 3 — dbt Core
 - [ ] Seeds: full members, team aliases, venue aliases
