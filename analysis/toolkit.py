@@ -101,11 +101,11 @@ def style(ax, title, subtitle=None, legend_above=False):
                     textcoords="offset points", fontsize=9.5, color=INK_2, va="bottom")
 
 
-def save(fig, name, source_note=None):
+def save(fig, name, source_note=None, note_y=-0.03):
     note = f"Source: Cricsheet ball-by-ball data to {as_of()}."
     if source_note:
         note += " " + source_note
-    fig.text(0.01, -0.03, note, fontsize=7.5, color=INK_2, ha="left", va="top")
+    fig.text(0.01, note_y, note, fontsize=7.5, color=INK_2, ha="left", va="top")
     path = OUT / name
     fig.savefig(path, dpi=160, facecolor=SURFACE, bbox_inches="tight")
     plt.close(fig)
