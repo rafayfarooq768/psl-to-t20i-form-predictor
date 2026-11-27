@@ -9,8 +9,8 @@
 ## Headline
 
 **Bowlers' caps follow their PSL impact; batters' caps don't follow PSL scoring tempo at all.**
-Across 66 Pakistani bowlers, the link between luck-adjusted PSL impact (runs saved) and T20I caps
-since 2016 is **0.32** (95% interval 0.10 to 0.51). Across 41 Pakistani top-7 batters, the link
+Across 65 Pakistani bowlers, the link between luck-adjusted PSL impact (runs saved) and T20I caps
+since 2016 is **0.32** (95% interval 0.10 to 0.52). Across 41 Pakistani top-7 batters, the link
 between luck-adjusted PSL **scoring tempo** and caps is **-0.01** (-0.32 to 0.30): no link.
 (1 = caps follow PSL impact exactly; 0 = no link.)
 
@@ -82,16 +82,16 @@ the PSL began.
 
 ### 20+ caps with below-average PSL impact
 
-| Player | Caps since 2016 | PSL balls | Raw Saved/24 | Luck-adjusted | PSL economy | PSL rank (of 66) |
+| Player | Caps since 2016 | PSL balls | Raw Saved/24 | Luck-adjusted | PSL economy | PSL rank (of 65) |
 |---|---|---|---|---|---|---|
 | Mohammad Nawaz | 91 | 1,792 | -0.2 | **-0.2** | 7.90 | 32 |
-| Haris Rauf | 90 | 1,717 | -1.5 | **-1.3** | 9.35 | 45 |
-| Faheem Ashraf | 80 | 1,743 | -0.9 | **-0.8** | 8.75 | 41 |
-| Mohammad Wasim | 34 | 1,098 | -2.0 | **-1.7** | 9.61 | 51 |
-| Mohammad Hasnain | 27 | 984 | -2.0 | **-1.7** | 9.04 | 48 |
-| Usman Qadir | 24 | 312 | -3.0 | **-2.0** | 9.10 | 52 |
-| Abbas Afridi | 24 | 928 | -2.7 | **-2.3** | 9.70 | 55 |
-| Hussain Talat | 23 | 377 | -3.4 | **-2.4** | 9.31 | 57 |
+| Haris Rauf | 90 | 1,717 | -1.5 | **-1.3** | 9.35 | 44 |
+| Faheem Ashraf | 80 | 1,743 | -0.9 | **-0.8** | 8.75 | 40 |
+| Mohammad Wasim | 34 | 1,098 | -2.0 | **-1.7** | 9.61 | 50 |
+| Mohammad Hasnain | 27 | 984 | -2.0 | **-1.7** | 9.04 | 47 |
+| Usman Qadir | 24 | 312 | -3.0 | **-2.0** | 9.10 | 51 |
+| Abbas Afridi | 24 | 928 | -2.7 | **-2.3** | 9.70 | 54 |
+| Hussain Talat | 23 | 377 | -3.4 | **-2.4** | 9.31 | 56 |
 
 ### The PSL's top 10 Pakistani bowlers, for reference
 
