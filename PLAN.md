@@ -172,6 +172,7 @@ pslToIntFormPred/
 │   │       ├── fct_league_baselines.sql
 │   │       ├── mart_player_impact.sql
 │   │       └── mart_psl_vs_t20i.sql
+│   ├── packages.yml                   # dbt_utils (Week 4)
 │   └── tests/                         # custom data tests (Week 4)
 ├── flows/pipeline.py
 ├── dashboard/app.py
@@ -373,13 +374,15 @@ Every edge case gets: **how it appears in the data → how we handle it → how 
 | E40 | Season label ≠ calendar year | e.g. PSL 2020 playoffs played in Nov 2020; split seasons | Use `match_date` for time analysis, `season` only for grouping | — |
 | E41 | PSL played at neutral (UAE) venues | Venue country ≠ Pakistan | `venue_country` from seed | — |
 | E42 | Associate-nation opposition | Opponent not in full members | `opp_is_full_member` | — |
-| E43 | Withheld T20Is | Missing matches | Documented; reconcile only on selected players | — |
+| E43 | Withheld T20Is | Missing matches. **Cricsheet withholds every Afghanistan match** (since Nov 2024, about 166 men's T20Is), so Rashid Khan has 1 T20I here (World XI) | Documented; explains T20I match-count gaps in the golden record | `docs/golden_record.md` |
 | E44 | Revised source file | Same filename, new content (`meta.revision`) | Hash-based extraction re-downloads it | manifest |
 | E45 | Division by zero | 0 dismissals / 0 balls | `nullif` → null | range tests |
 | E46 | Tiny samples | e.g. 12 balls | Minimum thresholds everywhere | — |
 | E47 | `balls_per_over ≠ 6` | Only if you add The Hundred | Always use the field | — |
 | E48 | Wrong file mixed in | Female or ODI match | Assert `gender`, `match_type`, `team_type` | M10 |
 | E49 | Malformed JSON file | Parse error | Log file + error, skip, continue | issues count |
+| E50 | Byes off a no-ball scored as no-balls (old convention) | `noballs` = 2 or 5 (22 balls, e.g. `psl_1075999`) | Still one illegal ball; all charged to bowler as recorded | accepted values on `noballs` |
+| E51 | Source error not flagged by Cricsheet | e.g. 7-ball over not in `miscounted_overs`, bowler with 5 overs | Listed in `seeds/known_source_issues.csv`; tests skip listed rows | custom tests |
 
 ---
 
@@ -865,7 +868,7 @@ from base b
 left join {{ ref('full_members') }} fm on fm.team = b.bowling_team
 ```
 
-> **Free-hit refinement (Week 4):** `is_free_hit_simple` misses chains where the free hit itself is a wide or no-ball (the free hit carries over). Write a recursive version, or a Python UDF, and test it with the W9 test.
+> **Free-hit chains (done):** the built model skips wides when walking back, so chains (a wide or no-ball on a free hit) carry over. Tested by the `free_hit_chain` unit test and by `assert_free_hit_matches_reference` (an independent ASOF-join version).
 
 ### `intermediate/int_batting_innings.sql`
 
@@ -1201,12 +1204,27 @@ Choose **10 players** (mix of batters, bowlers, keepers and an all-rounder) and 
 
 Put this table in the README. It shows reviewers you checked your numbers against an independent source.
 
+### How it was built and what it found
+- **dbt_utils 1.4.1** via `packages.yml` (`dbt deps`). Schema tests live in `models/{staging,intermediate,marts}/schema.yml` (dbt 1.10+ `data_tests:` / `arguments:` syntax).
+- **17 custom tests** in `tests/`: the 13 above plus `assert_no_awarded_in_stats` (M5), `assert_free_hit_matches_reference` (W9, an independent ASOF-join re-derivation), and `assert_batting_reconciles` / `assert_bowling_reconciles` (per-innings batting and bowling sum back to the ball-by-ball data).
+- **Unit test** `models/intermediate/unit_tests.yml`: a hand-written over with a no-ball → wide → no-ball → legal free-hit chain, plus an innings boundary.
+- **`seeds/known_source_issues.csv`**: source errors that Cricsheet itself doesn't flag. Tests skip the listed rows, so a new problem still fails. It lists:
+  - a 7-ball over (`t20i_1298152`);
+  - the Romania margin (`t20i_1495657`);
+  - 3 associate bowlers credited with 5 overs.
+- Other findings:
+  - `noballs` can be 2 or 5, from byes off a no-ball under the old convention (E50).
+  - The economy range test only applies to bowlers with 30+ balls (1 ball for 9 runs is an economy of 54).
+  - **No Afghanistan matches at all** (E43).
+- **Result: `dbt build` → PASS=95 WARN=0 ERROR=0** (4 seeds, 18 models, 72 data tests, 1 unit test).
+- Golden record: `python scripts/golden_record.py` writes `docs/golden_record.md` with our numbers for 10 players (Babar, Fakhar, Rossouw, Rizwan, Sarfaraz, Shaheen, Haris Rauf, Shadab, Imad, Pollard). The Cricinfo column is filled in by hand.
+
 ### Week 4 checklist
-- [ ] All schema tests pass
-- [ ] All custom tests pass (warn-level failures investigated and documented)
-- [ ] Free-hit chain logic tested (implemented in Week 3; W9 test only from 2015-10-01)
-- [ ] Golden-record table completed for 10 players
-- [ ] `docs/edge_case_examples.md` lists a real match ID for every edge case found
+- [x] All schema tests pass
+- [x] All custom tests pass (warn-level failures investigated and documented)
+- [x] Free-hit chain logic tested (implemented in Week 3; W9 test only from 2015-10-01)
+- [ ] Golden-record table completed for 10 players (ours generated; Cricinfo column to fill)
+- [x] `docs/edge_case_examples.md` lists a real match ID for every edge case found
 
 ---
 
@@ -1607,8 +1625,8 @@ services:
 - [x] Career, phase, year, baseline, impact marts
 
 ### Week 4 — Quality
-- [ ] Schema tests
-- [ ] 13 custom tests
+- [x] Schema tests
+- [x] 13 custom tests (17 built, plus a unit test)
 - [x] Free-hit chain logic (built in Week 3)
 - [ ] Golden-record reconciliation (10 players)
 

@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: int_deliveries_enriched
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings, delivery_seq]
+    columns:
+      - name: phase
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['powerplay', 'middle', 'death', 'reduced']
+      - name: pp_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['data', 'rule']
+      - name: is_free_hit
+        data_tests: [not_null]
+      - name: bowling_team
+        data_tests: [not_null]
+
+  - name: int_batting_innings
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings, player_id]
+    columns:
+      - name: player_id
+        data_tests: [not_null]
+      - name: batting_position
+        data_tests: [not_null]
+      - name: runs
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: balls_faced
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: int_bowling_innings
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings, player_id]
+    columns:
+      - name: wickets
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+      - name: maidens
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 4
+
+  - name: int_fielding_innings
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings, player_id]

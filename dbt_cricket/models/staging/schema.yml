@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_matches
+    description: One row per match, with clean team/venue names and result flags.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: competition
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['psl', 't20i']
+      - name: team1
+        data_tests: [not_null]
+      - name: team2
+        data_tests: [not_null]
+      - name: venue
+        data_tests: [not_null]
+      - name: venue_country          # E39: every venue spelling must be in the venue seed
+        data_tests: [not_null]
+      - name: match_dt
+        data_tests: [not_null]
+      - name: balls_per_over         # E47
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [6]
+
+  - name: stg_innings
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings]
+    columns:
+      - name: match_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_matches')
+                field: match_id
+      - name: batting_team
+        data_tests: [not_null]
+
+  - name: stg_deliveries
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, innings, delivery_seq]
+    columns:
+      - name: batter_id              # E36/E37: always join on registry ID
+        data_tests: [not_null]
+      - name: non_striker_id
+        data_tests: [not_null]
+      - name: bowler_id
+        data_tests: [not_null]
+      - name: runs_total
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 12
+      - name: noballs                # E50: old scoring adds byes off a no-ball to it (2 or 5)
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 5]
+
+  - name: stg_wickets
+    columns:
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['bowled', 'caught', 'caught and bowled', 'lbw', 'stumped', 'run out',
+                         'retired hurt', 'retired out', 'retired not out', 'hit wicket',
+                         'obstructing the field', 'hit the ball twice', 'handled the ball',
+                         'timed out']
+      - name: player_out_id
+        data_tests: [not_null]
+
+  - name: stg_fielders
+    columns:
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['caught', 'caught and bowled', 'stumped', 'run out']

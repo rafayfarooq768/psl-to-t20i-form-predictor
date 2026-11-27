@@ -1,0 +1,6 @@
+test_name,match_id,innings,note
+assert_legal_balls_per_over,t20i_1298152,1,"Over 9 has 7 legal balls but Cricsheet does not list it in miscounted_overs (Zimbabwe v South Africa, T20 World Cup 2022)"
+assert_margin_consistency,t20i_1495657,,"Source margin is 46 runs but the innings totals differ by 45"
+assert_bowler_over_limit,t20i_1283040,2,"M Abdulla bowls 3.3 overs plus 3 balls of Sami Sohail's over: 5 overs touched, 21 balls (Malawi v Rwanda 2021)"
+assert_bowler_over_limit,t20i_1267304,2,"Asrar Ahmed credited with 5 full overs; likely a scoring error in the source (Greece v Romania 2021)"
+assert_bowler_over_limit,t20i_1490882,2,"Dawood Ahmadzai credited with 5 full overs; likely a scoring error in the source (France v Malta 2025)"

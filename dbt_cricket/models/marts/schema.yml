@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_player
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+      - name: player_name
+        data_tests: [not_null]
+
+  - name: dim_match
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+
+  - name: fct_player_comp_stats
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_id, competition, opposition]
+    columns:
+      - name: player_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_id
+      - name: opposition
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['all', 'full_members']
+      - name: economy                # tiny samples can be anything (1 ball for 9 = 54)
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 36
+              config:
+                where: "balls_bowled >= 30"
+
+  - name: fct_player_phase_stats
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_id, competition, phase]
+
+  - name: fct_player_year_stats
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_id, competition, match_year]
+
+  - name: fct_league_baselines
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [competition, match_year, phase]
+    columns:
+      - name: bat_runs_per_ball
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0.5
+                max_value: 2.5
+
+  - name: mart_player_impact
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [player_id, competition, opposition, phase]
+    columns:
+      - name: phase
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['all', 'powerplay', 'middle', 'death', 'reduced']
+
+  - name: mart_psl_vs_t20i
+    columns:
+      - name: player_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_id

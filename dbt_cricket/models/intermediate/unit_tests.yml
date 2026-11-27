@@ -1,0 +1,43 @@
+version: 2
+
+unit_tests:
+  # W9: a made-up over with a free-hit chain. Expected values are written by hand.
+  #   seq 1  normal ball                 -> not a free hit
+  #   seq 2  no-ball                     -> not a free hit (the NEXT ball is)
+  #   seq 3  wide on the free hit        -> free hit; a wide keeps it alive
+  #   seq 4  no-ball on the free hit     -> free hit; and the next ball is one too
+  #   seq 5  legal ball                  -> free hit
+  #   seq 6  normal ball                 -> not a free hit
+  #   seq 7  first ball of innings 2     -> not a free hit (chains never cross innings)
+  - name: free_hit_chain
+    model: int_deliveries_enriched
+    given:
+      - input: ref('stg_deliveries')
+        rows:
+          - {match_id: m1, innings: 1, delivery_seq: 1, over: 0, delivery_in_over: 1, wides: 0, noballs: 0, runs_total: 1, is_legal_ball: true}
+          - {match_id: m1, innings: 1, delivery_seq: 2, over: 0, delivery_in_over: 2, wides: 0, noballs: 1, runs_total: 1, is_legal_ball: false}
+          - {match_id: m1, innings: 1, delivery_seq: 3, over: 0, delivery_in_over: 3, wides: 1, noballs: 0, runs_total: 1, is_legal_ball: false}
+          - {match_id: m1, innings: 1, delivery_seq: 4, over: 0, delivery_in_over: 4, wides: 0, noballs: 1, runs_total: 5, is_legal_ball: false}
+          - {match_id: m1, innings: 1, delivery_seq: 5, over: 0, delivery_in_over: 5, wides: 0, noballs: 0, runs_total: 6, is_legal_ball: true}
+          - {match_id: m1, innings: 1, delivery_seq: 6, over: 0, delivery_in_over: 6, wides: 0, noballs: 0, runs_total: 0, is_legal_ball: true}
+          - {match_id: m1, innings: 2, delivery_seq: 1, over: 0, delivery_in_over: 1, wides: 0, noballs: 0, runs_total: 0, is_legal_ball: true}
+      - input: ref('stg_matches')
+        rows:
+          - {match_id: m1, team1: A, team2: B, is_awarded: false, is_reduced: false}
+      - input: ref('stg_innings')
+        rows:
+          - {match_id: m1, innings: 1, batting_team: A, is_super_over: false}
+          - {match_id: m1, innings: 2, batting_team: B, is_super_over: false}
+      - input: source('raw', 'powerplays')
+        rows: []
+      - input: ref('full_members')
+        rows: []
+    expect:
+      rows:
+        - {innings: 1, delivery_seq: 1, is_free_hit: false, phase: powerplay, runs_before: 0}
+        - {innings: 1, delivery_seq: 2, is_free_hit: false, phase: powerplay, runs_before: 1}
+        - {innings: 1, delivery_seq: 3, is_free_hit: true,  phase: powerplay, runs_before: 2}
+        - {innings: 1, delivery_seq: 4, is_free_hit: true,  phase: powerplay, runs_before: 3}
+        - {innings: 1, delivery_seq: 5, is_free_hit: true,  phase: powerplay, runs_before: 8}
+        - {innings: 1, delivery_seq: 6, is_free_hit: false, phase: powerplay, runs_before: 14}
+        - {innings: 2, delivery_seq: 1, is_free_hit: false, phase: powerplay, runs_before: 0}

@@ -25,11 +25,11 @@ models:
 seeds:
   dbt_cricket:
     +schema: seeds
-    +column_types:
-      raw_name: varchar
-      canonical_name: varchar
-      raw_venue: varchar
-      venue: varchar
-      city: varchar
-      country: varchar
-      team: varchar
+    team_aliases:
+      +column_types: {raw_name: varchar, canonical_name: varchar}
+    venue_aliases:
+      +column_types: {raw_venue: varchar, venue: varchar, city: varchar, country: varchar}
+    full_members:
+      +column_types: {team: varchar}
+    known_source_issues:
+      +column_types: {test_name: varchar, match_id: varchar, innings: integer, note: varchar}
