@@ -1,0 +1,35 @@
+name: dbt_cricket
+version: "1.0.0"
+config-version: 2
+profile: dbt_cricket
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  dbt_cricket:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  dbt_cricket:
+    +schema: seeds
+    +column_types:
+      raw_name: varchar
+      canonical_name: varchar
+      raw_venue: varchar
+      venue: varchar
+      city: varchar
+      country: varchar
+      team: varchar

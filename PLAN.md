@@ -615,6 +615,27 @@ Runs consistency checks and prints scorecards with Cricinfo links. Cricsheet fil
 
 ## Week 3 — dbt Core Models
 
+### How it was built (differences from the outline below)
+
+The real models in `dbt_cricket/` follow the outline below but fix several problems the real data exposed:
+
+- **Run dbt from the repo root:** `dbt build --project-dir dbt_cricket --profiles-dir dbt_cricket`. The DuckDB path in `profiles.yml` is `data/cricket.duckdb` (override with `CRICKET_DB`). A `generate_schema_name` macro keeps schemas named exactly `seeds / staging / intermediate / marts`.
+- **NULL flags bug:** `method = 'Awarded'` is NULL (not false) for normal matches, and `not NULL` filtered out every non-D/L match. All flags in `stg_matches` are now `coalesce(..., false)`.
+- **Powerplay boundaries count deliveries, not legal balls.** `pp_to` values like `5.9` or `0.8` exist, so the phase logic compares the part after the point with `delivery_in_over`.
+- **Source quirk:** 11 T20Is say `overs = 50`. Staging caps `scheduled_overs` at 20 for T20 (raw value kept as `scheduled_overs_raw`); otherwise they would be wrongly flagged reduced.
+- **Free-hit chain done now (was a Week 4 item):** a delivery is a free hit if, walking back and skipping wides, the first non-wide delivery was a no-ball (`last_value(... ignore nulls)`).
+- **Opposition is a grain, not a separate mart:** `fct_player_comp_stats` and `mart_player_impact` have `opposition = 'all' | 'full_members'`. `mart_player_impact` also has `phase` (`'all'` + each phase), built with grouping sets.
+- **Extra models:** `int_innings_context` (shared per-innings context) and `raw.people` (register, loaded by `load_duckdb.py`) for `dim_player.cricinfo_id`.
+- **Seeds:** `venue_aliases.csv` is drafted by `scripts/build_venue_seed.py` (246 raw names → 232 grounds, each with a country; renamed grounds merged), then reviewed by hand. `team_aliases.csv` only needs `Swaziland → Eswatini`. `country` is the real country, except Caribbean grounds = West Indies.
+
+**Week 3 results:**
+- 4,011 matches and 905,497 deliveries count for stats (3 awarded matches and super overs excluded).
+- Batting runs and bowling runs conceded reconcile with ball-by-ball totals in **all 7,961 innings** (0 mismatches).
+- No innings has more than 10 dismissals.
+- 458 PSL players; **68 qualified batters and 54 qualified bowlers** (≥ 200 balls in both PSL and T20I).
+- **Free-hit finding:** 5 "illegal" wickets on free hits, all 2007–2013. Before Oct 2015 only *front-foot* no-balls gave a free hit, and the data doesn't say which kind. The W9 test must only check matches from 2015-10-01 onwards.
+- 1 batting position 12 (substitute), as BT3 expects.
+
 ### Setup
 
 ```bash
@@ -1183,7 +1204,7 @@ Put this table in the README. It shows reviewers you checked your numbers agains
 ### Week 4 checklist
 - [ ] All schema tests pass
 - [ ] All custom tests pass (warn-level failures investigated and documented)
-- [ ] Free-hit chain logic implemented and tested
+- [ ] Free-hit chain logic tested (implemented in Week 3; W9 test only from 2015-10-01)
 - [ ] Golden-record table completed for 10 players
 - [ ] `docs/edge_case_examples.md` lists a real match ID for every edge case found
 
@@ -1579,16 +1600,16 @@ services:
 - [x] 3 scorecards checked by hand
 
 ### Week 3 — dbt Core
-- [ ] Seeds: full members, team aliases, venue aliases
-- [ ] Staging models encode rules B1–B7, R1–R10, W1–W10
-- [ ] Batting, bowling and fielding innings models (BT1–BT11, BW1–BW10, F1–F6)
-- [ ] Phase logic incl. reduced matches (P1–P3)
-- [ ] Career, phase, year, baseline, impact marts
+- [x] Seeds: full members, team aliases, venue aliases
+- [x] Staging models encode rules B1–B7, R1–R10, W1–W10
+- [x] Batting, bowling and fielding innings models (BT1–BT11, BW1–BW10, F1–F6)
+- [x] Phase logic incl. reduced matches (P1–P3)
+- [x] Career, phase, year, baseline, impact marts
 
 ### Week 4 — Quality
 - [ ] Schema tests
 - [ ] 13 custom tests
-- [ ] Free-hit chain logic
+- [x] Free-hit chain logic (built in Week 3)
 - [ ] Golden-record reconciliation (10 players)
 
 ### Week 5 — Insights

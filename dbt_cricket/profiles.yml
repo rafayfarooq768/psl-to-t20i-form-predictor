@@ -1,0 +1,10 @@
+# The DuckDB path is relative to the directory dbt is run from. Run dbt from the repo root:
+#   dbt build --project-dir dbt_cricket --profiles-dir dbt_cricket
+# or set CRICKET_DB to an absolute path.
+dbt_cricket:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CRICKET_DB', 'data/cricket.duckdb') }}"
+      threads: 4

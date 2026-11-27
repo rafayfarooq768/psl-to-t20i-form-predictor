@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Flat tables parsed from Cricsheet JSON by load/load_duckdb.py. Untouched.
+    tables:
+      - name: matches
+      - name: match_players
+      - name: innings
+      - name: powerplays
+      - name: deliveries
+      - name: wickets
+      - name: fielders
+      - name: replacements
+      - name: parse_issues
+      - name: people
+        description: Cricsheet people register (player ID -> unique name, Cricinfo ID, ...)

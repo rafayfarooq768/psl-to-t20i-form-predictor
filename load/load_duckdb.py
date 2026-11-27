@@ -17,6 +17,7 @@ from parse import TABLES, parse_match  # noqa: E402
 
 RAW_DIR = pathlib.Path("data/raw")
 DB_PATH = pathlib.Path("data/cricket.duckdb")
+REGISTER_PATH = pathlib.Path("data/register/people.csv")
 COMPS = ["psl", "t20i"]
 
 SCHEMA = {
@@ -113,6 +114,16 @@ def main(db_path: pathlib.Path = DB_PATH) -> None:
             con.unregister("df")
         n = con.execute(f"SELECT count(*) FROM raw.{t}").fetchone()[0]
         print(f"raw.{t:15s} {n:>10,} rows")
+
+    # Cricsheet people register: player ID -> unique name + cross-reference IDs (Cricinfo etc.)
+    if REGISTER_PATH.exists():
+        con.execute("CREATE OR REPLACE TABLE raw.people AS "
+                    "SELECT * FROM read_csv(?, header = true, all_varchar = true)",
+                    [str(REGISTER_PATH)])
+        n = con.execute("SELECT count(*) FROM raw.people").fetchone()[0]
+        print(f"raw.{'people':15s} {n:>10,} rows")
+    else:
+        print("raw.people skipped: run extract/download.py first")
     con.close()
     print(f"done in {time.time() - t0:.1f}s -> {db_path}")
 
