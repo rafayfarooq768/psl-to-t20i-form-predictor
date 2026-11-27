@@ -176,7 +176,8 @@ pslToIntFormPred/
 │   └── tests/                         # custom data tests (Week 4)
 ├── flows/pipeline.py
 ├── dashboard/app.py
-├── notebooks/insights.ipynb
+├── analysis/                          # one script per insight + toolkit.py (Week 5)
+├── docs/insights/                     # generated charts (PNG), write-ups (MD) and CSVs
 ├── data/                              # gitignored
 │   ├── manifest.json                  # file hashes (kept OUTSIDE raw/)
 │   ├── raw/{psl,t20i}/*.json
