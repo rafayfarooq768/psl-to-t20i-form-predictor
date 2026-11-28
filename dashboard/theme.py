@@ -71,6 +71,7 @@ h3 {{ font-size: 1.45rem !important; font-weight: 700 !important; }}
   padding: 1.6rem 0 1.4rem; border-bottom: 1px solid var(--rule); align-items: start; }}
 .finding .fig {{ font-family: {DISPLAY}; font-weight: 800; font-size: 3.6rem; line-height: 0.9; color: var(--ink);
   font-variant-numeric: tabular-nums; }}
+.finding .fig.words {{ font-size: 2.5rem; line-height: 0.95; }}
 .finding .fig .pair {{ display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.5rem;
   align-items: baseline; }}
 .finding .fig small {{ font-size: 1.4rem; font-weight: 700; color: var(--ink-2); margin-left: 0.15rem; }}

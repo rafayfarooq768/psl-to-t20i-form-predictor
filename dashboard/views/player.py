@@ -6,8 +6,7 @@ import data
 import theme
 
 st.title("Players")
-theme.lede("Career lines for anyone who has played in the PSL, laid out like a scorecard, with impact numbers that "
-           "allow for era and phase.")
+theme.lede("Pick any PSL player to see his career numbers in the PSL and for his country, side by side.")
 
 people = data.q("""
     select player_id, player_name, coalesce(t20i_team, nationality) as team, cricinfo_id, psl_matches,
@@ -23,10 +22,10 @@ pid = p.player_id
 link = (f'<a href="https://www.espncricinfo.com/cricketers/player-{p.cricinfo_id}" target="_blank">Cricinfo profile</a>'
         if isinstance(p.cricinfo_id, str) and p.cricinfo_id else "")
 st.html(f'<div class="who"><span class="team">{p.team if isinstance(p.team, str) else ""}</span>'
-        f'<span class="team">{int(p.psl_matches)} PSL matches, {int(p.t20i_matches)} T20Is</span>{link}</div>')
+        f'<span class="team">{int(p.psl_matches)} PSL matches, {int(p.t20i_matches)} T20 internationals</span>{link}</div>')
 
 stats = data.q("select * from marts.fct_player_comp_stats where player_id = ?", (pid,))
-ROW = {("psl", "all"): "PSL", ("t20i", "all"): "T20I", ("t20i", "full_members"): "T20I v full members"}
+ROW = {("psl", "all"): "PSL", ("t20i", "all"): "T20I (all teams)", ("t20i", "full_members"): "T20I (top 12 teams)"}
 stats["Competition"] = [ROW.get((c, o)) for c, o in zip(stats.competition, stats.opposition)]
 stats = stats.dropna(subset=["Competition"]).set_index("Competition").reindex(
     [v for v in ROW.values() if v in set(stats.Competition)])
@@ -41,25 +40,28 @@ def table(cols: dict, fmt: dict):
 
 if stats.bat_innings.fillna(0).sum() > 0:
     st.subheader("Batting")
-    table({"bat_matches": "Mat", "bat_innings": "Inns", "not_outs": "NO", "runs": "Runs", "hs_display": "HS",
-           "batting_avg": "Ave", "balls_faced": "BF", "sr": "SR", "hundreds": "100", "fifties": "50",
-           "fours": "4s", "sixes": "6s"},
-          {"Mat": "{:.0f}", "Inns": "{:.0f}", "NO": "{:.0f}", "Runs": "{:,.0f}", "Ave": "{:.2f}", "BF": "{:,.0f}",
-           "SR": "{:.2f}", "100": "{:.0f}", "50": "{:.0f}", "4s": "{:.0f}", "6s": "{:.0f}"})
+    table({"bat_matches": "Matches", "bat_innings": "Innings", "not_outs": "Not out", "runs": "Runs",
+           "hs_display": "Best", "batting_avg": "Average", "balls_faced": "Balls", "sr": "Strike rate",
+           "hundreds": "100s", "fifties": "50s", "fours": "4s", "sixes": "6s"},
+          {"Matches": "{:.0f}", "Innings": "{:.0f}", "Not out": "{:.0f}", "Runs": "{:,.0f}", "Average": "{:.2f}",
+           "Balls": "{:,.0f}", "Strike rate": "{:.2f}", "100s": "{:.0f}", "50s": "{:.0f}", "4s": "{:.0f}",
+           "6s": "{:.0f}"})
 if stats.balls_bowled.fillna(0).sum() > 0:
     st.subheader("Bowling")
-    table({"bowl_matches": "Mat", "bowl_innings": "Inns", "overs_display": "Overs", "runs_conceded": "Runs",
-           "wickets": "Wkts", "best_figures": "BBI", "bowling_avg": "Ave", "economy": "Econ",
-           "bowling_sr": "SR", "four_w": "4w", "five_w": "5w"},
-          {"Mat": "{:.0f}", "Inns": "{:.0f}", "Runs": "{:,.0f}", "Wkts": "{:.0f}", "Ave": "{:.2f}",
-           "Econ": "{:.2f}", "SR": "{:.2f}", "4w": "{:.0f}", "5w": "{:.0f}"})
+    table({"bowl_matches": "Matches", "bowl_innings": "Innings", "overs_display": "Overs", "runs_conceded": "Runs",
+           "wickets": "Wickets", "best_figures": "Best", "bowling_avg": "Average", "economy": "Economy",
+           "bowling_sr": "Balls per wicket", "four_w": "4 wkts", "five_w": "5 wkts"},
+          {"Matches": "{:.0f}", "Innings": "{:.0f}", "Runs": "{:,.0f}", "Wickets": "{:.0f}", "Average": "{:.2f}",
+           "Economy": "{:.2f}", "Balls per wicket": "{:.1f}", "4 wkts": "{:.0f}", "5 wkts": "{:.0f}"})
+    theme.note("Economy = runs given away per over. Average = runs given away per wicket. "
+               "4 wkts and 5 wkts = innings with four or five wickets.")
 
 imp = data.q("""select competition, phase, balls_faced, raa_per_100, balls_bowled, runs_saved_per_24
                 from marts.mart_player_impact
                 where player_id = ? and opposition = 'all' and phase in ('powerplay', 'middle', 'death', 'all')""",
              (pid,))
 PHASES = ["powerplay", "middle", "death", "all"]
-NAMES = {"powerplay": "Powerplay", "middle": "Middle overs", "death": "Death overs", "all": "All overs"}
+NAMES = {"powerplay": "Overs 1-6", "middle": "Overs 7-15", "death": "Overs 16-20", "all": "Whole innings"}
 
 
 def impact_chart(ball_col, val_col, title, unit, min_balls):
@@ -82,9 +84,11 @@ def impact_chart(ball_col, val_col, title, unit, min_balls):
     return True
 
 
-shown = impact_chart("balls_faced", "raa_per_100", "Batting impact by phase", "runs per 100 balls above average", 30)
-shown |= impact_chart("balls_bowled", "runs_saved_per_24", "Bowling impact by phase", "runs saved per 4 overs", 30)
+shown = impact_chart("balls_faced", "raa_per_100", "Batting: better or worse than average?",
+                     "extra runs per 100 balls", 30)
+shown |= impact_chart("balls_bowled", "runs_saved_per_24", "Bowling: better or worse than average?",
+                      "runs saved per 4 overs", 30)
 if shown:
-    theme.note("Each ball is compared with the average batter or bowler in the same competition, year and phase, "
-               "so right of the line means better than average for that setting. Phases with fewer than 30 balls "
-               "are left out. Small samples swing a lot: see how many balls a strike rate needs on the Findings page.")
+    theme.note("Each dot compares the player with an average player in the same season and the same part of the "
+               "innings, so a fast scorer from 2025 isn't flattered by today's bigger totals. Right of the line = "
+               "better than average. Parts of the innings with fewer than 30 balls are left out.")
