@@ -2,7 +2,7 @@
 
 **An end-to-end ETL and analytics project:** Does performing well in the Pakistan Super League (PSL) predict performing well in T20 internationals?
 
-- **Stack:** Python · DuckDB · dbt (dbt-duckdb) · Prefect · Streamlit · Docker
+- **Stack:** Python · DuckDB · dbt (dbt-duckdb) · Prefect · Streamlit
 - **Duration:** ~6 weeks (part-time)
 - **Data:** Cricsheet ball-by-ball JSON (free, JSON format v1.2.x)
 
@@ -182,10 +182,8 @@ pslToIntFormPred/
 │   ├── manifest.json                  # file hashes (kept OUTSIDE raw/)
 │   ├── raw/{psl,t20i}/*.json
 │   ├── register/people.csv
-│   └── cricket.duckdb                 # lives in data/ so the Docker volume persists it
+│   └── cricket.duckdb                 # lives in data/ (git-ignored)
 ├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
 └── README.md
 ```
 
@@ -1539,23 +1537,8 @@ st.plotly_chart(fig, use_container_width=True)
 
 ### Docker
 
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["bash", "-c", "python flows/pipeline.py && streamlit run dashboard/app.py --server.address=0.0.0.0"]
-```
-
-```yaml
-# docker-compose.yml
-services:
-  app:
-    build: .
-    ports: ["8501:8501"]
-    volumes: ["./data:/app/data"]
-```
+Dropped: the project runs locally with a virtual environment, and the weekly GitHub Action
+rebuilds it on a clean Linux machine.
 
 ### README must include
 - [ ] One-line pitch + the **single best headline finding**
@@ -1564,7 +1547,7 @@ services:
 - [ ] Data-quality section: test count, golden-record table
 - [ ] 3–5 insight cards
 - [ ] Dashboard screenshot or GIF
-- [ ] `docker compose up` instructions
+- [x] Run instructions
 - [ ] Limitations (withheld matches, no bowler type, selection bias)
 - [ ] Credit: Cricsheet
 
@@ -1586,7 +1569,7 @@ services:
 
 ### Resume bullet
 
-> Built an end-to-end cricket analytics pipeline (Python, DuckDB, dbt, Prefect, Docker) processing 4,000+ matches and ~1M deliveries; encoded 60+ official scoring rules and 49 edge cases with 25+ automated data-quality tests and reconciliation against ESPNcricinfo; developed an era- and phase-adjusted impact metric to quantify how PSL performance translates to T20 internationals.
+> Built an end-to-end cricket analytics pipeline (Python, DuckDB, dbt, Prefect, Streamlit) processing 4,000+ matches and ~1M deliveries; encoded 60+ official scoring rules and 49 edge cases with 25+ automated data-quality tests and reconciliation against ESPNcricinfo; developed an era- and phase-adjusted impact metric to quantify how PSL performance translates to T20 internationals.
 
 ### LinkedIn / blog post structure
 1. **Hook:** your best number ("1 PSL run = X international runs").
@@ -1640,10 +1623,9 @@ services:
 - [ ] Insight cards + sensitivity checks
 
 ### Week 6 — Ship
-- [ ] Prefect flow + schedule
-- [ ] Streamlit dashboard (6 pages)
-- [ ] Dockerized
-- [ ] README complete
+- [x] Prefect flow + schedule (`flows/pipeline.py --serve`, plus weekly GitHub Action)
+- [x] Streamlit dashboard (6 pages)
+- [x] README complete
 - [ ] Post published
 
 ---

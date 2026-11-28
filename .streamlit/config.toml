@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#10322A"
+backgroundColor = "#F4F6F1"
+secondaryBackgroundColor = "#E8ECE5"
+textColor = "#10322A"
+borderColor = "#D3DAD1"
+baseRadius = "small"
+font = "Instrument Sans:https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Big Shoulders Display:https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&display=swap"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
